@@ -1,0 +1,157 @@
+{
+	"info": {
+		"_postman_id": "1abd0f88-1685-406f-88fe-7ef80081e094",
+		"name": "REQRES_CICD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36169265"
+	},
+	"item": [
+		{
+			"name": "Single User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();\r",
+							"\r",
+							"// Validate status code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"// Validate response structure\r",
+							"pm.test(\"Response has correct structure\", function () {\r",
+							"    pm.expect(response).to.have.all.keys('data', 'support');\r",
+							"});\r",
+							"\r",
+							"// Validate data object\r",
+							"pm.test(\"Data object has required fields\", function () {\r",
+							"    const data = response.data;\r",
+							"    pm.expect(data).to.have.all.keys('id', 'email', 'first_name', 'last_name', 'avatar');\r",
+							"    pm.expect(data.id).to.be.a('number');\r",
+							"    pm.expect(data.email).to.be.a('string');\r",
+							"    pm.expect(data.first_name).to.be.a('string');\r",
+							"    pm.expect(data.last_name).to.be.a('string');\r",
+							"    pm.expect(data.avatar).to.be.a('string');\r",
+							"});\r",
+							"\r",
+							"// Validate support object\r",
+							"pm.test(\"Support object has required fields\", function () {\r",
+							"    const support = response.support;\r",
+							"    pm.expect(support).to.have.all.keys('url', 'text');\r",
+							"    pm.expect(support.url).to.be.a('string');\r",
+							"    pm.expect(support.text).to.be.a('string');\r",
+							"});\r",
+							"\r",
+							"// Validate content-type header\r",
+							"pm.test(\"Content-Type is application/json\", function () {\r",
+							"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.equal(\"application/json\");\r",
+							"});\r",
+							"\r",
+							"// Validate response time\r",
+							"pm.test(\"Response time is less than 200ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://reqres.in/api/users/2",
+					"protocol": "https",
+					"host": [
+						"reqres",
+						"in"
+					],
+					"path": [
+						"api",
+						"users",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.json();\r",
+							"\r",
+							"// Validate status code\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"// Validate response structure\r",
+							"pm.test(\"Response has expected structure\", function () {\r",
+							"    pm.expect(response).to.have.all.keys('page', 'per_page', 'total', 'total_pages', 'data', 'support');\r",
+							"});\r",
+							"\r",
+							"// Validate data properties\r",
+							"pm.test(\"Data is an array and has correct length\", function () {\r",
+							"    pm.expect(response.data).to.be.an('array');\r",
+							"    pm.expect(response.data.length).to.equal(2);\r",
+							"});\r",
+							"\r",
+							"// Validate each user in data array\r",
+							"response.data.forEach(user => {\r",
+							"    pm.test(`User with id ${user.id} has valid properties`, function () {\r",
+							"        pm.expect(user).to.have.all.keys('id', 'email', 'first_name', 'last_name', 'avatar');\r",
+							"        pm.expect(user.id).to.be.a('number');\r",
+							"        pm.expect(user.email).to.be.a('string');\r",
+							"        pm.expect(user.first_name).to.be.a('string');\r",
+							"        pm.expect(user.last_name).to.be.a('string');\r",
+							"        pm.expect(user.avatar).to.be.a('string').and.to.include('https://reqres.in/img/faces/');\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// Validate support properties\r",
+							"pm.test(\"Support has expected properties\", function () {\r",
+							"    pm.expect(response.support).to.have.all.keys('url', 'text');\r",
+							"    pm.expect(response.support.url).to.be.a('string');\r",
+							"    pm.expect(response.support.text).to.be.a('string');\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://reqres.in/api/users?page=2",
+					"protocol": "https",
+					"host": [
+						"reqres",
+						"in"
+					],
+					"path": [
+						"api",
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
